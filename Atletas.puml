@@ -1,0 +1,62 @@
+@startuml
+'https://plantuml.com/ie-diagram
+
+entity "Atleta" as atleta <<ENTITY>> {
+  + IDAtleta : int <<PK>>
+  --
+  Nombre : varchar
+  Edad : int
+  Sexo : char
+  FechaIngreso : date
+  Nacionalidad : varchar
+  Departamento : varchar
+}
+
+entity "Disciplina" as disciplina <<ENTITY>> {
+  + IDdisciplina : int <<PK>>
+  --
+  NombreDisciplina : varchar
+}
+
+entity "Entrenamiento" as entrenamiento <<ENTITY>> {
+  + IDentrenamiento : int <<PK>>
+  --
+  IDAtleta : int <<FK>>
+  Fecha : date
+  HoraInicio : time
+  HoraFin : time
+  Tipo : varchar
+  Marca : double
+  Valor : double
+  Unidad : varchar
+  Ubicacion : varchar
+  Pais : varchar
+}
+
+entity "PagoPlanilla" as pagoPlanilla <<ENTITY>> {
+  + IDpago : int <<PK>>
+  --
+  IDAtleta : int <<FK>>
+  SalarioBase : double
+  BonificacionIncentivo : double
+  BonoEntrenamientoSup : double
+  BonoEntrenamientoExtranjero : double
+  DescuentoIGSS : double
+  DescuentoISR : double
+}
+
+entity "Estadistica" as estadistica <<ENTITY>> {
+  + IDestadistica : int <<PK>>
+  --
+  IDAtleta : int <<FK>>
+  ResumenEntrenamiento : varchar
+  Promedio : double
+  EntrenamientoMin : double
+  MejorMarca : double
+}
+
+atleta ||--o{ entrenamiento : realiza
+atleta ||--o{ pagoPlanilla : cobra
+atleta ||--o{ estadistica : genera
+disciplina ||--o{ atleta : pertenece
+@enduml
